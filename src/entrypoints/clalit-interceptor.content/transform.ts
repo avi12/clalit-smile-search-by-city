@@ -123,14 +123,12 @@ function rowInCity({ row, needle, rule }: { row: Record<string, unknown>; needle
         continue;
       }
 
-      const text = normalizeCity(
-        String(
-          getByPath({
-            source: row,
-            path
-          }) ?? ""
-        )
-      );
+      const value = getByPath({
+        source: row,
+        path
+      });
+      const isPrintable = typeof value === "string" || typeof value === "number";
+      const text = isPrintable ? normalizeCity(String(value)) : "";
       const isMatch = text && (text.includes(needle) || needle.includes(text));
       if (isMatch) {
         return true;

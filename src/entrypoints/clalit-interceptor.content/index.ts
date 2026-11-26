@@ -505,8 +505,8 @@ export default defineContentScript({
     // Widened to a rest-args signature (open's first overload satisfies it) so the patch below can
     // forward the page's EXACT argument list - open(m, u) and open(m, u, undefined) differ natively.
     const nativeOpen: (this: XMLHttpRequest, method: string, url: string | URL, ...rest: unknown[]) => void =
-      xhrPrototype.open;
-    const nativeSend = xhrPrototype.send;
+      Object.getOwnPropertyDescriptor(xhrPrototype, "open")?.value;
+    const nativeSend: XMLHttpRequest["send"] = Object.getOwnPropertyDescriptor(xhrPrototype, "send")?.value;
     const nativeText = Object.getOwnPropertyDescriptor(xhrPrototype, "responseText");
     const nativeResponse = Object.getOwnPropertyDescriptor(xhrPrototype, "response");
 
