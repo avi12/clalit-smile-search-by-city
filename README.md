@@ -118,7 +118,7 @@ Coordinates and the full branch list come from Clalit's **public** clinic direct
 `nearme.clalit.co.il/c.json` - the same dataset behind each result row's "הצגת מפה" map link:
 
 ```bash
-pnpm clinics:fetch   # regenerates src/entrypoints/clalit-interceptor.content/clinic-directory.ts
+bun run clinics:fetch   # regenerates src/entrypoints/clalit-interceptor.content/clinic-directory.ts
 ```
 
 The generated file is committed, so the data is **baked into the build**: no runtime network calls,
@@ -133,16 +133,16 @@ the distance sort, and only to rank the already-fetched results locally.
 ## Dev & build
 
 ```bash
-pnpm install
-pnpm ext:dev      # dev loop (see below)
-pnpm ext:build    # production build
-pnpm ext:zip      # store-ready zip
-pnpm release      # build + zip + a signed .crx (see below)
-pnpm lint         # oxlint + eslint
-pnpm typecheck    # tsc --noEmit
+bun install
+bun run ext:dev      # dev loop (see below)
+bun run ext:build    # production build
+bun run ext:zip      # store-ready zip
+bun run release      # build + zip + a signed .crx (see below)
+bun run lint         # oxlint + eslint
+bun run typecheck    # tsc --noEmit
 ```
 
-`pnpm ext:dev` launches Chrome against a **clone of your real profile** (so your Clalit login
+`bun run ext:dev` launches Chrome against a **clone of your real profile** (so your Clalit login
 carries over) with the extension sideloaded and a **fixed CDP port** exposed for devtools tooling.
 On save it **re-injects the rebuilt content scripts into the live page without reloading** - a
 reload would reset the Tamuz SPA to its home screen and lose your search - with the superseded
@@ -154,7 +154,7 @@ session-bound paging, the dry-run of the booking chain), read
 
 ### Releasing
 
-`pnpm release` builds, zips, and packs a `.crx` with **Chrome itself** (`--pack-extension`). The signing
+`bun run release` builds, zips, and packs a `.crx` with **Chrome itself** (`--pack-extension`). The signing
 key is the extension's identity - the same key must sign every release, or the CRX installs as a
 different extension - so it lives outside the repo (`keys/` is gitignored) at the path in
 `CHROME_CRX_PRIVATE_KEY_PATH` (see [`.env.example`](.env.example)). The first run generates one there;
@@ -164,7 +164,7 @@ keep it and back it up.
 
 Issues and PRs are welcome. Two things the codebase is strict about, both worth reading before a PR:
 
-- `pnpm lint` **and** `pnpm typecheck` must pass - that is the gate.
+- `bun run lint` **and** `bun run typecheck` must pass - that is the gate.
 - [`CLAUDE.md`](CLAUDE.md) is the working spec: architecture, the SSOT rules, naming, and the gotchas
   that are load-bearing (MAIN vs ISOLATED world, the server-session-bound search, Hebrew city matching).
   It is written for an AI pair-programmer but it is the honest description of how this repo works.

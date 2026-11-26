@@ -41,8 +41,8 @@ console.log(`  ${zipPath}`);
 console.log(`  ${crxPath}`);
 
 function buildAndZip() {
-  runPnpm(["ext:build"]);
-  runPnpm(["ext:zip"]);
+  runBun(["run", "ext:build"]);
+  runBun(["run", "ext:zip"]);
   assertArtifact({
     path: zipPath,
     label: "Chrome zip"
@@ -125,8 +125,8 @@ function chromeCandidatesFor(platform: NodeJS.Platform) {
   return ["/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium"];
 }
 
-function runPnpm(args: string[]) {
-  const result = spawnSync("pnpm", args, {
+function runBun(args: string[]) {
+  const result = spawnSync("bun", args, {
     stdio: "inherit",
     shell: true
   });

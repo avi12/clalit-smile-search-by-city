@@ -6,7 +6,7 @@
  *
  * Must run via tsx (Node), not Bun.
  *
- * Usage: tsx scripts/dev.ts   (or `pnpm ext:dev`)
+ * Usage: tsx scripts/dev.ts   (or `bun run ext:dev`)
  */
 
 import { chromeTarget } from "./dev-chrome";

@@ -6,7 +6,7 @@
  * Committed as static data so the extension can (a) list a searched city's Smile branches even when
  * Tamuz has no bookable diary for them, and (b) rank rows by the user's LIVE location - with zero
  * runtime network calls, no background script and no extra host permissions. Re-run when Clalit
- * opens/moves clinics: `npx tsx scripts/fetch-clinic-coords.ts`.
+ * opens/moves clinics: `bunx tsx scripts/fetch-clinic-coords.ts`.
  */
 
 import { writeFileSync } from "node:fs";

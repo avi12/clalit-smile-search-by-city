@@ -35,7 +35,7 @@ findings are reproduced here.
    path under `/OnlineWeb/Services/Tamuz/` and `/Zimunet/` answers `302 → Login.aspx`, the static `.js`
    included (§4). That negative result is what forced instrument 2 - and it also settled that the
    marketing site is not a second booking channel (§12b).
-2. **A logged-in browser under CDP** (`pnpm ext:dev`). Chrome is launched against a **clone** of the
+2. **A logged-in browser under CDP** (`bun run ext:dev`). Chrome is launched against a **clone** of the
    real profile, so it carries the developer's own Clalit session and never touches it, on a fixed
    debug port (`9223`) that both chrome-devtools-mcp and small driver scripts attach to. This is the
    only way to see the appointment API at all; §6-§10 were captured through it. No credentials are
@@ -222,7 +222,7 @@ real request/response shapes are invisible to anonymous probing.
 To capture them we drove a **real logged-in session** under CDP (see §0-method below), which is the
 only way to observe the appointment API. Everything in §6-§9 was captured this way on **2026-08-14**.
 
-> **Research method (reproducible).** `pnpm ext:dev` launches a Chrome cloned from the real profile
+> **Research method (reproducible).** `bun run ext:dev` launches a Chrome cloned from the real profile
 > (carrying the Clalit session) with a **fixed CDP port**; a small CDP driver script attaches, navigates
 > the real שיננית booking flow, and records console + network with JSON/HTML bodies. The dev loop
 > **re-injects** rebuilt content scripts into the live page instead of reloading (a reload resets the
@@ -666,7 +666,7 @@ row's "הצגת מפה" `/nav/<code>` link) packs ~6,900 clinics as positional r
   listing a city's branches Tamuz has no diary for.
 - `DENTAL_CLINIC_COORDS` - coordinates for **all** dental clinics (category 111), keyed by nav code, so
   live-location ranking is a static lookup with **zero runtime network, no background, no extra
-  permissions**. Re-run `pnpm clinics:fetch` when Clalit opens/moves clinics.
+  permissions**. Re-run `bun run clinics:fetch` when Clalit opens/moves clinics.
 
 > The older `clalitsmile` DynamicForm dataset (111 `9xxx` specialty clinics) is a _different_ code space
 > from Tamuz's nav codes - the `/nav/<code>` codes are what the booking flow actually uses. It used to
@@ -1334,7 +1334,7 @@ was the datum. Method, in order:
    (nominatim, `Goldschleger School of Dental Medicine Tel Aviv University`, queried 2026-08-15) is
    `[32.117326, 34.804497]` - **6.0 km away**. The row's distance was wrong by that much.
 
-**Where corrections live.** `clinic-directory.ts` stays a faithful import (`pnpm clinics:fetch`
+**Where corrections live.** `clinic-directory.ts` stays a faithful import (`bun run clinics:fetch`
 regenerates it), so the fix is a separate, tiny, sourced table - `clinic-coord-fixes.ts` - read through
 one accessor, `clinicCoords(navCode)`, which every distance path now calls. Each entry records Clalit's
 published point, the address it contradicts, the replacement's source and the size of the error; an entry
